@@ -79,7 +79,7 @@ button{font-family:inherit;cursor:pointer}
 .letter-card p{margin:17px auto}
 .heart{font-size:32px;color:#e9a9c0;margin:15px}
 
-/* BOUQUET - POSISI BUNGA DIPERBAIKI */
+/* BOUQUET */
 .bouquet{position:relative;width:290px;height:310px;margin:30px auto 10px}
 .stem{position:absolute;left:145px;bottom:78px;width:5px;background:#6e9a70;border-radius:10px;transform-origin:bottom center;z-index:1}
 .stem.s1{height:150px;transform:rotate(-35deg)}
@@ -95,7 +95,6 @@ button{font-family:inherit;cursor:pointer}
 .s5 .leaf{top:60%;left:0}
 .flower{position:absolute;z-index:5;border:0;background:transparent;padding:0;font-size:35px;line-height:1;transform:translate(-50%,-50%);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .flower:active{transform:translate(-50%,-50%) scale(1.2)}
-/* Posisi tombol tepat di ujung batang */
 .flower.f1{left:59px;top:107px}
 .flower.f2{left:91px;top:53px}
 .flower.f3{left:145px;top:25px}
@@ -273,7 +272,17 @@ function press(n){
 function clearPin(){pin="";updateDots();document.getElementById("error").textContent=""}
 function backspace(){pin=pin.slice(0,-1);updateDots();document.getElementById("error").textContent=""}
 
+/* FIX: HALAMAN THANKS DITAMBAHKAN DI BAWAH, BUKAN MENGHAPUS HALAMAN SEBELUMNYA */
 function showPage(id){
+ if(id==="thanksPage"){
+  const thanks=document.getElementById("thanksPage");
+  thanks.classList.add("visible");
+  setTimeout(()=>{
+   thanks.scrollIntoView({behavior:"smooth",block:"start"});
+  },100);
+  return;
+ }
+
  document.querySelectorAll(".page,.scroll-section").forEach(p=>p.classList.remove("active","visible"));
  const target=document.getElementById(id);
  target.classList.add(target.classList.contains("page")?"active":"visible");
