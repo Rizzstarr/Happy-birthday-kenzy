@@ -5,35 +5,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Little Surprise for Kenzy ♡</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{min-height:100vh;background:#17070f;color:#f8e8ed;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 20%,#54243a,transparent 48%),radial-gradient(#754056 1px,transparent 1.5px);background-size:auto,52px 52px;opacity:.65}
+body{
+ min-height:100vh;background:#17070f;color:#f8e8ed;
+ font-family:Arial,sans-serif;text-align:center;overflow-x:hidden
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:radial-gradient(circle at 50% 20%,#54243a,transparent 48%),radial-gradient(#754056 1px,transparent 1.5px);
+ background-size:auto,52px 52px;opacity:.65
+}
 #falling{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
 .falling-flower{position:absolute;top:-35px;animation:fall linear forwards;opacity:0}
-@keyframes fall{0%{transform:translateY(-30px) rotate(0);opacity:0}15%,85%{opacity:.4}100%{transform:translateY(110vh) rotate(250deg);opacity:0}}
-.page,.scroll-section{display:none;min-height:100vh;padding:25px 18px;align-items:center;justify-content:center;flex-direction:column}
+@keyframes fall{
+ 0%{transform:translateY(-30px) rotate(0);opacity:0}
+ 15%,85%{opacity:.4}
+ 100%{transform:translateY(110vh) rotate(250deg);opacity:0}
+}
+.page,.scroll-section{
+ display:none;min-height:100vh;padding:25px 18px;
+ align-items:center;justify-content:center;flex-direction:column
+}
 .page.active,.scroll-section.visible{display:flex;animation:fade .7s ease}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.panel{width:100%;max-width:650px;padding:55px 22px;border:1px solid #704052;outline:1px solid #704052;outline-offset:-13px;border-radius:40px;background:rgba(53,25,38,.9);box-shadow:0 15px 50px #0003}
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.panel{
+ width:100%;max-width:650px;padding:55px 22px;
+ border:1px solid #704052;outline:1px solid #704052;
+ outline-offset:-13px;border-radius:40px;
+ background:rgba(53,25,38,.9);box-shadow:0 15px 50px #0003
+}
 .sparkle{font-size:34px;color:#f3b5cc;margin-bottom:22px}
 .eyebrow{font-size:12px;letter-spacing:4px;color:#d6a5b7;margin-bottom:24px}
-h1{font-family:Georgia,serif;font-size:clamp(40px,10vw,62px);font-weight:normal;color:#fff0f4;margin-bottom:18px}
+h1{
+ font-family:Georgia,serif;font-size:clamp(40px,10vw,62px);
+ font-weight:normal;color:#fff0f4;margin-bottom:18px
+}
 h2{font-family:Georgia,serif;font-size:30px;font-weight:normal;color:#f4bfd0;margin-bottom:18px}
 p{color:#dfcbd2;line-height:1.8;font-size:16px;margin:10px auto;max-width:470px}
 .small{font-size:13px;color:#b99aa6}
 .footer{font-size:12px;letter-spacing:2px;color:#9f8490;margin-top:38px}
-button{font-family:inherit;cursor:pointer}
-.primary{border:1px solid #bd829a;background:#82445d;color:white;border-radius:30px;padding:14px 30px;margin-top:25px;font-size:15px}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+.primary{
+ border:1px solid #bd829a;background:#82445d;color:white;
+ border-radius:30px;padding:14px 30px;margin-top:25px;font-size:15px
+}
 .hidden{display:none!important}
+
+/* MUSIC */
+#musicBtn{
+ position:fixed;right:20px;bottom:20px;z-index:100;
+ width:46px;height:46px;border:1px solid #d69ab2;
+ border-radius:50%;background:rgba(74,23,43,.95);
+ color:#ffeaf1;font-size:21px;box-shadow:0 4px 18px #0005;
+ display:flex;align-items:center;justify-content:center
+}
+#musicBtn:active{transform:scale(.92)}
+#musicBtn.playing{animation:musicPulse 1.8s infinite}
+@keyframes musicPulse{
+ 0%,100%{box-shadow:0 0 0 0 #e7a6bd33}
+ 50%{box-shadow:0 0 0 8px #e7a6bd00}
+}
 
 /* PIN */
 .pin-dots{display:flex;justify-content:center;gap:16px;margin:32px 0 26px}
 .pin-dot{width:17px;height:17px;border:1.5px solid #d9a5b8;border-radius:50%}
 .pin-dot.filled{background:#eab5c8}
 .keypad{width:100%;max-width:390px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.key{height:72px;border:1px solid #82536a;border-radius:21px;background:#51283c;color:#f8eaf0;font-size:21px}
+.key{
+ height:72px;border:1px solid #82536a;border-radius:21px;
+ background:#51283c;color:#f8eaf0;font-size:21px
+}
 .key:active{background:#87475f;transform:scale(.96)}
 .key.special{font-size:16px;color:#dcb6c5}
 .pin-error{height:22px;color:#f2a1b7;font-size:13px;margin-top:12px}
@@ -42,11 +89,29 @@ button{font-family:inherit;cursor:pointer}
 .gift-stage{height:210px;display:flex;align-items:center;justify-content:center;margin:20px auto 5px}
 .gift{position:relative;width:125px;height:105px;cursor:pointer;transform-origin:center bottom}
 .gift.shake{animation:shake .55s ease-in-out}
-@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(9deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(7deg)}75%{transform:rotate(-3deg)}}
-.box-body{position:absolute;bottom:0;left:0;width:125px;height:78px;background:linear-gradient(135deg,#f7a9c3,#d95e8d);border-radius:7px 7px 12px 12px}
-.box-body:before{content:"";position:absolute;left:48px;top:0;width:28px;height:100%;background:#ffe0e9}
-.box-lid{position:absolute;top:15px;left:-7px;width:139px;height:25px;border-radius:7px;background:linear-gradient(135deg,#ffc2d6,#e879a1);z-index:3;transform-origin:left bottom}
-.box-lid:before{content:"";position:absolute;left:55px;top:0;width:28px;height:100%;background:#fff0f4}
+@keyframes shake{
+ 0%,100%{transform:rotate(0)}
+ 15%{transform:rotate(-9deg)}
+ 30%{transform:rotate(9deg)}
+ 45%{transform:rotate(-8deg)}
+ 60%{transform:rotate(7deg)}
+ 75%{transform:rotate(-3deg)}
+}
+.box-body{
+ position:absolute;bottom:0;left:0;width:125px;height:78px;
+ background:linear-gradient(135deg,#f7a9c3,#d95e8d);border-radius:7px 7px 12px 12px
+}
+.box-body:before{
+ content:"";position:absolute;left:48px;top:0;width:28px;height:100%;background:#ffe0e9
+}
+.box-lid{
+ position:absolute;top:15px;left:-7px;width:139px;height:25px;
+ border-radius:7px;background:linear-gradient(135deg,#ffc2d6,#e879a1);
+ z-index:3;transform-origin:left bottom
+}
+.box-lid:before{
+ content:"";position:absolute;left:55px;top:0;width:28px;height:100%;background:#fff0f4
+}
 .box-bow{position:absolute;z-index:4;top:-9px;left:47px;font-size:35px}
 .gift.open .box-lid{animation:lidOpen .7s ease forwards}
 @keyframes lidOpen{to{transform:translate(35px,-75px) rotate(-35deg);opacity:0}}
@@ -55,33 +120,69 @@ button{font-family:inherit;cursor:pointer}
 
 /* FLOWER BURST */
 #flowerLayer{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
-.particle{position:absolute;left:50%;top:50%;opacity:0;animation:flowerFly var(--duration) cubic-bezier(.12,.65,.25,1) forwards;animation-delay:var(--delay);font-size:var(--size)}
-@keyframes flowerFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}12%,70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--scale)) rotate(var(--rotate))}}
+.particle{
+ position:absolute;left:50%;top:50%;opacity:0;
+ animation:flowerFly var(--duration) cubic-bezier(.12,.65,.25,1) forwards;
+ animation-delay:var(--delay);font-size:var(--size)
+}
+@keyframes flowerFly{
+ 0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+ 12%,70%{opacity:1}
+ 100%{
+  opacity:0;
+  transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(var(--scale)) rotate(var(--rotate))
+ }
+}
 
 /* CAKE */
 .cake-area{position:relative;width:280px;height:245px;margin:25px auto 15px}
 .plate{position:absolute;bottom:12px;left:18px;width:244px;height:13px;background:#fff0f4;border-radius:50%}
-.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:5px 5px 9px 9px;box-shadow:0 5px 8px #0002}
-.tier:before{content:"";position:absolute;top:0;left:0;width:100%;height:12px;background:#ffe5ed;border-radius:6px 6px 3px 3px}
+.tier{
+ position:absolute;left:50%;transform:translateX(-50%);
+ border-radius:5px 5px 9px 9px;box-shadow:0 5px 8px #0002
+}
+.tier:before{
+ content:"";position:absolute;top:0;left:0;width:100%;height:12px;
+ background:#ffe5ed;border-radius:6px 6px 3px 3px
+}
 .tier-bottom{bottom:25px;width:180px;height:58px;background:#f4c5cf}
 .tier-middle{bottom:83px;width:140px;height:42px;background:#ed9fba}
 .tier-top{bottom:125px;width:102px;height:29px;background:#f5b6cb}
-.candles{position:absolute;left:0;right:0;bottom:154px;display:flex;justify-content:center;align-items:flex-end;gap:13px;z-index:8}
-.candle{position:relative;width:12px;height:39px;padding:0;border:0;border-radius:3px;background:repeating-linear-gradient(135deg,#fff0f4 0 5px,#df8da9 5px 9px);touch-action:manipulation}
-.flame{position:absolute;top:-19px;left:1px;width:11px;height:16px;background:#ffc45c;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 13px #ffb43c;animation:flicker .7s infinite alternate;pointer-events:none}
-@keyframes flicker{to{transform:rotate(-45deg) scale(.85);box-shadow:0 0 7px #ffb43c}}
+.candles{
+ position:absolute;left:0;right:0;bottom:154px;
+ display:flex;justify-content:center;align-items:flex-end;gap:13px;z-index:8
+}
+.candle{
+ position:relative;width:12px;height:39px;padding:0;border:0;
+ border-radius:3px;background:repeating-linear-gradient(135deg,#fff0f4 0 5px,#df8da9 5px 9px)
+}
+.flame{
+ position:absolute;top:-19px;left:1px;width:11px;height:16px;
+ background:#ffc45c;border-radius:50% 50% 50% 0;
+ transform:rotate(-45deg);box-shadow:0 0 13px #ffb43c;
+ animation:flicker .7s infinite alternate;pointer-events:none
+}
+@keyframes flicker{
+ to{transform:rotate(-45deg) scale(.85);box-shadow:0 0 7px #ffb43c}
+}
 .candle.off .flame{display:none}
 .cake-hint{font-size:13px;color:#c69dab}
 
 /* LETTER */
 .scroll-section{padding:45px 18px;position:relative;z-index:1}
-.letter-card{text-align:center;background:#351b29;border:1px solid #704052;border-radius:22px;padding:28px;width:100%;max-width:500px;margin:20px auto}
+.letter-card{
+ text-align:center;background:#351b29;border:1px solid #704052;
+ border-radius:22px;padding:28px;width:100%;max-width:500px;margin:20px auto
+}
 .letter-card p{margin:17px auto}
 .heart{font-size:32px;color:#e9a9c0;margin:15px}
 
 /* BOUQUET */
 .bouquet{position:relative;width:290px;height:310px;margin:30px auto 10px}
-.stem{position:absolute;left:145px;bottom:78px;width:5px;background:#6e9a70;border-radius:10px;transform-origin:bottom center;z-index:1}
+.stem{
+ position:absolute;left:145px;bottom:78px;width:5px;
+ background:#6e9a70;border-radius:10px;transform-origin:bottom center;z-index:1
+}
 .stem.s1{height:150px;transform:rotate(-35deg)}
 .stem.s2{height:185px;transform:rotate(-17deg)}
 .stem.s3{height:205px;transform:rotate(0deg)}
@@ -93,23 +194,43 @@ button{font-family:inherit;cursor:pointer}
 .s3 .leaf{top:65%;left:-22px}
 .s4 .leaf{top:65%;left:0}
 .s5 .leaf{top:60%;left:0}
-.flower{position:absolute;z-index:5;border:0;background:transparent;padding:0;font-size:35px;line-height:1;transform:translate(-50%,-50%);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.flower{
+ position:absolute;z-index:5;border:0;background:transparent;padding:0;
+ font-size:35px;line-height:1;transform:translate(-50%,-50%);
+ -webkit-tap-highlight-color:transparent
+}
 .flower:active{transform:translate(-50%,-50%) scale(1.2)}
 .flower.f1{left:59px;top:107px}
 .flower.f2{left:91px;top:53px}
 .flower.f3{left:145px;top:25px}
 .flower.f4{left:199px;top:53px}
 .flower.f5{left:231px;top:107px}
-.vase{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:150px;height:95px;background:linear-gradient(90deg,#c47d9a,#f0b4c9,#bd718e);clip-path:polygon(5% 0,95% 0,80% 100%,20% 100%);z-index:3;pointer-events:none}
-.flower-message{min-height:60px;max-width:330px;margin:14px auto;padding:15px;border:1px solid #82536a;border-radius:16px;background:#51283c;color:#f8dce7;font-size:14px;line-height:1.6}
+.vase{
+ position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+ width:150px;height:95px;
+ background:linear-gradient(90deg,#c47d9a,#f0b4c9,#bd718e);
+ clip-path:polygon(5% 0,95% 0,80% 100%,20% 100%);
+ z-index:3;pointer-events:none
+}
+.flower-message{
+ min-height:60px;max-width:330px;margin:14px auto;padding:15px;
+ border:1px solid #82536a;border-radius:16px;
+ background:#51283c;color:#f8dce7;font-size:14px;line-height:1.6
+}
 #bouquetPage .panel{padding-top:45px;padding-bottom:45px}
 
 /* THANKS */
 .thanks-panel{max-width:650px;padding:55px 24px}
 .thanks-flowers{font-size:28px;letter-spacing:15px;margin-bottom:25px}
-.thanks-title{font-family:Georgia,serif;font-size:clamp(42px,10vw,58px);line-height:1.1;color:#fff0f4;margin:28px 0 35px}
+.thanks-title{
+ font-family:Georgia,serif;font-size:clamp(42px,10vw,58px);
+ line-height:1.1;color:#fff0f4;margin:28px 0 35px
+}
 .thanks-title em{display:block;color:#e7a6bd;font-weight:normal}
-.thanks-card{background:rgba(35,13,25,.65);border:1px solid #573044;border-radius:22px;padding:28px 22px;margin:25px auto}
+.thanks-card{
+ background:rgba(35,13,25,.65);border:1px solid #573044;
+ border-radius:22px;padding:28px 22px;margin:25px auto
+}
 .thanks-card p{line-height:1.9;margin:15px auto}
 .thanks-footer{font-size:12px;letter-spacing:3px;color:#b99aa6;margin-top:35px}
 
@@ -125,6 +246,13 @@ button{font-family:inherit;cursor:pointer}
 <div id="falling"></div>
 <div id="flowerLayer"></div>
 
+<audio id="bgMusic" loop preload="auto">
+ <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Putar musik">♪</button>
+
+<!-- PIN PAGE -->
 <section class="page active" id="pinPage">
 <div class="panel">
  <div class="sparkle">✦</div>
@@ -133,13 +261,22 @@ button{font-family:inherit;cursor:pointer}
  <p>Ada sesuatu kecil yang disiapkan khusus untukmu.</p>
  <p>Masukkan kode rahasianya, ya ♡</p>
  <div class="pin-dots">
-  <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+  <span class="pin-dot"></span><span class="pin-dot"></span>
+  <span class="pin-dot"></span><span class="pin-dot"></span>
  </div>
  <div class="keypad">
-  <button class="key" onclick="press(1)">1</button><button class="key" onclick="press(2)">2</button><button class="key" onclick="press(3)">3</button>
-  <button class="key" onclick="press(4)">4</button><button class="key" onclick="press(5)">5</button><button class="key" onclick="press(6)">6</button>
-  <button class="key" onclick="press(7)">7</button><button class="key" onclick="press(8)">8</button><button class="key" onclick="press(9)">9</button>
-  <button class="key special" onclick="clearPin()">Hapus</button><button class="key" onclick="press(0)">0</button><button class="key special" onclick="backspace()">⌫</button>
+  <button class="key" onclick="press(1)">1</button>
+  <button class="key" onclick="press(2)">2</button>
+  <button class="key" onclick="press(3)">3</button>
+  <button class="key" onclick="press(4)">4</button>
+  <button class="key" onclick="press(5)">5</button>
+  <button class="key" onclick="press(6)">6</button>
+  <button class="key" onclick="press(7)">7</button>
+  <button class="key" onclick="press(8)">8</button>
+  <button class="key" onclick="press(9)">9</button>
+  <button class="key special" onclick="clearPin()">Hapus</button>
+  <button class="key" onclick="press(0)">0</button>
+  <button class="key special" onclick="backspace()">⌫</button>
  </div>
  <div class="pin-error" id="error"></div>
  <p class="small">4 angka, that's all.</p>
@@ -147,6 +284,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </section>
 
+<!-- GIFT PAGE -->
 <section class="page" id="giftPage">
 <div class="panel">
  <div class="sparkle">✦</div>
@@ -155,13 +293,16 @@ button{font-family:inherit;cursor:pointer}
  <p>Ketuk kotak hadiah untuk membukanya ♡</p>
  <div class="gift-stage">
   <div class="gift" id="gift" onclick="openGift()">
-   <div class="box-body"></div><div class="box-lid"></div><div class="box-bow">🎀</div>
+   <div class="box-body"></div>
+   <div class="box-lid"></div>
+   <div class="box-bow">🎀</div>
   </div>
  </div>
  <p class="small" id="giftHint">TAP THE GIFT BOX</p>
 </div>
 </section>
 
+<!-- CAKE PAGE -->
 <section class="page" id="cakePage">
 <div class="panel">
  <div class="eyebrow">YOUR SPECIAL DAY</div>
@@ -170,7 +311,9 @@ button{font-family:inherit;cursor:pointer}
  <p style="margin-top:28px;font-size:13px">Tap lilin untuk memadamkannya! 🎂</p>
  <div class="cake-area">
   <div class="plate"></div>
-  <div class="tier tier-bottom"></div><div class="tier tier-middle"></div><div class="tier tier-top"></div>
+  <div class="tier tier-bottom"></div>
+  <div class="tier tier-middle"></div>
+  <div class="tier tier-top"></div>
   <div class="candles">
    <button type="button" class="candle" onclick="blow(this)"><span class="flame"></span></button>
    <button type="button" class="candle" onclick="blow(this)"><span class="flame"></span></button>
@@ -183,6 +326,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </section>
 
+<!-- LETTER PAGE -->
 <section class="scroll-section" id="letterPage">
 <div class="panel">
  <div class="eyebrow">A LITTLE LETTER</div>
@@ -199,6 +343,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </section>
 
+<!-- BOUQUET PAGE -->
 <section class="scroll-section" id="bouquetPage">
 <div class="panel">
  <div class="eyebrow">A LITTLE BOUQUET FOR YOU</div>
@@ -211,13 +356,16 @@ button{font-family:inherit;cursor:pointer}
   <div class="stem s3"><div class="leaf"></div></div>
   <div class="stem s4"><div class="leaf"></div></div>
   <div class="stem s5"><div class="leaf"></div></div>
+
   <button type="button" class="flower f1" onclick="flowerMessage(0)">🌷</button>
   <button type="button" class="flower f2" onclick="flowerMessage(1)">🌸</button>
   <button type="button" class="flower f3" onclick="flowerMessage(2)">🌼</button>
   <button type="button" class="flower f4" onclick="flowerMessage(3)">🌷</button>
   <button type="button" class="flower f5" onclick="flowerMessage(4)">🌺</button>
+
   <div class="vase"></div>
  </div>
+
  <div class="flower-message" id="flowerMessage">Pilih salah satu bunga untuk membuka pesan kecil ♡</div>
  <div class="heart">♡</div>
  <h2>Stay happy, Kenzy!</h2>
@@ -226,6 +374,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </section>
 
+<!-- THANKS PAGE -->
 <section class="scroll-section" id="thanksPage">
 <div class="panel thanks-panel">
  <div class="thanks-flowers">🌸 🌼 🌷</div>
@@ -242,9 +391,50 @@ button{font-family:inherit;cursor:pointer}
 </section>
 
 <script>
+/* MUSIC */
+const bgMusic=document.getElementById("bgMusic");
+const musicBtn=document.getElementById("musicBtn");
+
+function startMusic(){
+ bgMusic.volume=0.35;
+ bgMusic.play().then(()=>{
+  musicBtn.textContent="♫";
+  musicBtn.classList.add("playing");
+  musicBtn.setAttribute("aria-label","Jeda musik");
+ }).catch(()=>{
+  musicBtn.textContent="♪";
+  musicBtn.classList.remove("playing");
+ });
+}
+
+function toggleMusic(){
+ if(bgMusic.paused){
+  startMusic();
+ }else{
+  bgMusic.pause();
+  musicBtn.textContent="♪";
+  musicBtn.classList.remove("playing");
+  musicBtn.setAttribute("aria-label","Putar musik");
+ }
+}
+
+bgMusic.addEventListener("play",()=>{
+ musicBtn.textContent="♫";
+ musicBtn.classList.add("playing");
+ musicBtn.setAttribute("aria-label","Jeda musik");
+});
+
+bgMusic.addEventListener("pause",()=>{
+ musicBtn.textContent="♪";
+ musicBtn.classList.remove("playing");
+ musicBtn.setAttribute("aria-label","Putar musik");
+});
+
+/* FALLING FLOWERS */
 function createFalling(){
  const area=document.getElementById("falling");
  const types=["🌸","🌷","🍃"];
+
  function addFlower(){
   const f=document.createElement("span");
   f.className="falling-flower";
@@ -255,24 +445,56 @@ function createFalling(){
   area.appendChild(f);
   setTimeout(()=>f.remove(),20000);
  }
- addFlower();setTimeout(addFlower,2200);setInterval(addFlower,4200);
+
+ addFlower();
+ setTimeout(addFlower,2200);
+ setInterval(addFlower,4200);
 }
 createFalling();
 
+/* PIN */
 let pin="";
-function updateDots(){document.querySelectorAll(".pin-dot").forEach((d,i)=>d.classList.toggle("filled",i<pin.length))}
+
+function updateDots(){
+ document.querySelectorAll(".pin-dot").forEach((d,i)=>{
+  d.classList.toggle("filled",i<pin.length);
+ });
+}
+
 function press(n){
  if(pin.length>=4)return;
- pin+=n;updateDots();
- if(pin.length===4)setTimeout(()=>{
-  if(pin==="2512")showPage("giftPage");
-  else{document.getElementById("error").textContent="Kode belum tepat, coba lagi ♡";pin="";updateDots()}
- },250);
-}
-function clearPin(){pin="";updateDots();document.getElementById("error").textContent=""}
-function backspace(){pin=pin.slice(0,-1);updateDots();document.getElementById("error").textContent=""}
 
-/* FIX: HALAMAN THANKS DITAMBAHKAN DI BAWAH, BUKAN MENGHAPUS HALAMAN SEBELUMNYA */
+ pin+=String(n);
+ updateDots();
+
+ if(pin.length===4){
+  setTimeout(()=>{
+   if(pin==="2512"){
+    document.getElementById("error").textContent="";
+    startMusic();
+    showPage("giftPage");
+   }else{
+    document.getElementById("error").textContent="Kode belum tepat, coba lagi ♡";
+    pin="";
+    updateDots();
+   }
+  },250);
+ }
+}
+
+function clearPin(){
+ pin="";
+ updateDots();
+ document.getElementById("error").textContent="";
+}
+
+function backspace(){
+ pin=pin.slice(0,-1);
+ updateDots();
+ document.getElementById("error").textContent="";
+}
+
+/* PAGE NAVIGATION */
 function showPage(id){
  if(id==="thanksPage"){
   const thanks=document.getElementById("thanksPage");
@@ -283,21 +505,29 @@ function showPage(id){
   return;
  }
 
- document.querySelectorAll(".page,.scroll-section").forEach(p=>p.classList.remove("active","visible"));
+ document.querySelectorAll(".page,.scroll-section").forEach(p=>{
+  p.classList.remove("active","visible");
+ });
+
  const target=document.getElementById(id);
  target.classList.add(target.classList.contains("page")?"active":"visible");
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* FLOWER BURST */
 function makeFlowers(){
  const layer=document.getElementById("flowerLayer");
  layer.innerHTML="";
  const types=["🌸","🌹","🌺","🌷","🌼","💮"];
+
  for(let i=0;i<48;i++){
   const f=document.createElement("span");
-  f.className="particle";f.textContent=types[Math.floor(Math.random()*types.length)];
+  f.className="particle";
+  f.textContent=types[Math.floor(Math.random()*types.length)];
+
   const angle=Math.random()*Math.PI*2;
   const distance=90+Math.random()*Math.max(innerWidth,innerHeight)*.65;
+
   f.style.setProperty("--x",Math.cos(angle)*distance+"px");
   f.style.setProperty("--y",Math.sin(angle)*distance+"px");
   f.style.setProperty("--size",(18+Math.random()*20)+"px");
@@ -305,30 +535,48 @@ function makeFlowers(){
   f.style.setProperty("--rotate",(Math.random()*600-300)+"deg");
   f.style.setProperty("--duration",(2+Math.random()*1.2)+"s");
   f.style.setProperty("--delay",Math.random()*.35+"s");
+
   layer.appendChild(f);
  }
+
  setTimeout(()=>layer.innerHTML="",3800);
 }
 
+/* GIFT */
 let opened=false;
+
 function openGift(){
  if(opened)return;
  opened=true;
+
  const gift=document.getElementById("gift");
  gift.classList.add("shake");
  document.getElementById("giftHint").textContent="Opening your surprise...";
- setTimeout(()=>{gift.classList.remove("shake");gift.classList.add("open");makeFlowers()},550);
+
+ setTimeout(()=>{
+  gift.classList.remove("shake");
+  gift.classList.add("open");
+  makeFlowers();
+ },550);
+
  setTimeout(()=>showPage("cakePage"),3300);
 }
 
+/* CANDLES */
 let candlesLeft=3;
+
 function blow(candle){
  if(candle.classList.contains("off"))return;
- candle.classList.add("off");candlesLeft--;
+
+ candle.classList.add("off");
+ candlesLeft--;
+
  document.getElementById("candleHint").textContent=candlesLeft+" lilin masih menyala ✨";
+
  if(candlesLeft===0){
   document.getElementById("candleHint").classList.add("hidden");
   document.getElementById("allOut").classList.remove("hidden");
+
   setTimeout(()=>{
    document.getElementById("scrollHint").classList.remove("hidden");
    document.getElementById("letterPage").classList.add("visible");
@@ -337,16 +585,19 @@ function blow(candle){
  }
 }
 
+/* BOUQUET MESSAGES */
 const flowerMessages=[
  "Semoga kamu selalu punya alasan untuk tersenyum. ♡",
  "Kamu pantas mendapatkan banyak hal baik.",
  "Semoga hari-harimu selalu dipenuhi kebahagiaan. 🌷",
  "Terus tumbuh dan berkembang dengan caramu sendiri.",
- "Ada seseorang yang selalu mendoakan hal baik untukmu. ♡"
+ "Ada seseorang yang selalu berharap hal baik untukmu. ♡"
 ];
+
 function flowerMessage(index){
  document.getElementById("flowerMessage").textContent=flowerMessages[index];
 }
 </script>
+
 </body>
 </html>
